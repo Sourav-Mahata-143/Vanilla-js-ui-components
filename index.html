@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vanilla JS UI Components — Accessible</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Vanilla JS UI Components</h1>
+  <p>Modal · Tabs · Carousel — built with plain JavaScript and accessibility in mind.</p>
+</header>
+
+<main>
+  <section id="modal-demo" aria-labelledby="modal-heading">
+    <h2 id="modal-heading">Modal (dialog)</h2>
+    <button id="open-modal" class="btn">Open Modal</button>
+  </section>
+
+  <section id="tabs-demo" aria-labelledby="tabs-heading">
+    <h2 id="tabs-heading">Tabs</h2>
+    <div class="tabs" data-tabs>
+      <div role="tablist" aria-label="Sample Tabs">
+        <button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Home</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Profile</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Settings</button>
+      </div>
+      <div id="panel-1" role="tabpanel" aria-labelledby="tab-1">Welcome to the Home tab content.</div>
+      <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>Profile information goes here.</div>
+      <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>Settings and preferences.</div>
+    </div>
+  </section>
+
+  <section id="carousel-demo" aria-labelledby="carousel-heading">
+    <h2 id="carousel-heading">Carousel</h2>
+    <div class="carousel" data-carousel>
+      <button class="carousel__nav prev" aria-label="Previous slide">&lt;</button>
+      <div class="carousel__track" role="region" aria-live="polite">
+        <div class="carousel__slide" tabindex="0">Slide 1 — Simple content</div>
+        <div class="carousel__slide" tabindex="0">Slide 2 — More content</div>
+        <div class="carousel__slide" tabindex="0">Slide 3 — Last slide</div>
+      </div>
+      <button class="carousel__nav next" aria-label="Next slide">&gt;</button>
+      <div class="carousel__dots" role="tablist"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Accessible modal element placed at end of body -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title" tabindex="-1">
+  <div class="modal__overlay" data-modal-overlay></div>
+  <div class="modal__content" role="document">
+    <h3 id="modal-title">Example Modal</h3>
+    <p>This is an accessible modal. Press <kbd>Esc</kbd> to close. Focus is trapped inside while open.</p>
+    <button id="close-modal" class="btn">Close</button>
+  </div>
+</div>
+
+<script src="components.js"></script>
+</body>
+</html>
